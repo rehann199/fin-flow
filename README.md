@@ -4,7 +4,7 @@
 
 **A real-time finance analytics dashboard for transaction monitoring and fraud detection, built around a Kafka, Spark and PostgreSQL streaming pipeline.**
 
-### [Web demo: try it in the browser](https://fw-global-orpin.vercel.app/demos/fin-flow/index.html)
+### [Live link: try it in the browser](https://fw-global-orpin.vercel.app/demos/fin-flow/index.html)
 
 **Web dashboard**<br/>
 Python · Streamlit · Plotly · Kafka · PySpark · PostgreSQL · scikit-learn
@@ -28,15 +28,15 @@ Python · Streamlit · Plotly · Kafka · PySpark · PostgreSQL · scikit-learn
     <td><img src="assets/screenshots/finflow-data-explorer.webp" width="460" alt="Data Explorer with category filter, amount range and transaction table" /></td>
   </tr>
 </table>
-<sub>Screenshots are real captures of a local build running on fictional demo data.</sub>
+<sub>Screenshots are real captures of a local build running on fictional sample data.</sub>
 
 </div>
 
 ---
 
-## Important: what is real in this demo
+## Important: what is real in this build
 
-The Kafka, Spark and PostgreSQL pipeline, including the anomaly detector, is in the codebase. The demo shown here does not run it. It runs a self-contained Streamlit dashboard on generated fictional data (Faker and NumPy), and its risk scores and flags are randomly generated.
+The Kafka, Spark and PostgreSQL pipeline, including the anomaly detector, is in the codebase. The build shown here does not run it. It runs a self-contained Streamlit dashboard on generated fictional data (Faker and NumPy), and its risk scores and flags are randomly generated.
 
 ## Product at a Glance
 
@@ -46,7 +46,7 @@ The Kafka, Spark and PostgreSQL pipeline, including the anomaly detector, is in 
 | **Platform** | Web (Streamlit) |
 | **Designed pipeline** | Synthetic generator, Kafka, PySpark Structured Streaming, anomaly detector, PostgreSQL, Streamlit |
 | **Detection (in code)** | Rule checks (amount, velocity, time, geography, merchant) plus IsolationForest and DBSCAN models and per-user profiles |
-| **Demo** | Standalone dashboard on fictional generated data, with dataset size selector and refresh |
+| **This build** | Standalone dashboard on fictional generated data, with dataset size selector and refresh |
 | **Export** | CSV and JSON download from the Data Explorer |
 | **Orchestration** | Docker Compose, Makefile and CLI launchers |
 | **Code size** | About 6.4k lines of Python |
@@ -71,14 +71,14 @@ The Kafka, Spark and PostgreSQL pipeline, including the anomaly detector, is in 
 - **Alerts and recent transactions.** Card lists with severity colours and status badges.
 - **Data Explorer.** Category filter, amount range slider, flagged-only toggle, and CSV and JSON download.
 - **Sidebar controls.** Refresh, dataset size selector and optional auto-refresh.
-- **Detection design.** Rule checks, scikit-learn models and per-user profiles combined into one risk score (in the codebase, not exercised by the demo).
+- **Detection design.** Rule checks, scikit-learn models and per-user profiles combined into one risk score (in the codebase, not exercised by this build).
 
 ## Engineering Highlights
 
 - **Streaming design.** Kafka feeds a Spark Structured Streaming job that scores each micro-batch with the anomaly detector and runs sliding-window aggregations by country and category.
 - **Layered detection.** Five rule checks, IsolationForest and DBSCAN models and per-user profile statistics are combined into one risk score with alerts.
 - **Stack orchestration.** Docker Compose defines PostgreSQL, Zookeeper, Kafka, Spark and the application containers, with a Makefile and CLI launchers.
-- **Modern-library compatibility.** A small wrapper shims removed Streamlit and pandas APIs so the original demo runs on current versions without editing it.
+- **Modern-library compatibility.** A small wrapper shims removed Streamlit and pandas APIs so the original script runs on current versions without editing it.
 - **Presentation layer.** The dashboard is styled through injected CSS and a Streamlit theme, with no changes to the dashboard's logic.
 
 More: [docs/ENGINEERING_CHALLENGES.md](docs/ENGINEERING_CHALLENGES.md).
@@ -98,10 +98,10 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Scope
 
-- **Demo mode.** The screenshots come from a standalone dashboard on generated fictional data. No real transactions or people are shown.
+- **Sample-data mode.** The screenshots come from a standalone dashboard on generated fictional data. No real transactions or people are shown.
 - **Real code, not run here.** The Kafka producer and consumer, Spark processor, anomaly detector and PostgreSQL layer are in the codebase. The full stack needs Docker and was not run for this portfolio.
-- **Mock in the demo.** Risk scores, flags and alerts are randomly generated rather than produced by the detector.
-- **Compatibility wrapper.** The demo runs through a small wrapper for current Streamlit and pandas versions.
+- **Mock in this build.** Risk scores, flags and alerts are randomly generated rather than produced by the detector.
+- **Compatibility wrapper.** The dashboard runs through a small wrapper for current Streamlit and pandas versions.
 - **Source.** Production source is private; this repository holds documentation and screenshots only.
 
 ## Documentation

@@ -1,6 +1,6 @@
 # Architecture
 
-All diagrams are original and describe system responsibilities and data flow as designed in the codebase. The demo shown in the screenshots runs only the Streamlit dashboard on generated fictional data; the Kafka, Spark and PostgreSQL pipeline below is in the codebase but was not run for this portfolio.
+All diagrams are original and describe system responsibilities and data flow as designed in the codebase. The build shown in the screenshots runs only the Streamlit dashboard on generated fictional data; the Kafka, Spark and PostgreSQL pipeline below is in the codebase but was not run for this portfolio.
 
 ## System overview
 
@@ -51,4 +51,4 @@ Each micro-batch is converted to pandas and passed through the anomaly detector,
 
 ## Deployment model
 
-The full system is described by a Docker Compose file covering PostgreSQL, Zookeeper, Kafka, a Kafka UI, Spark master and worker containers, and the application containers. A Makefile and CLI launchers wrap the common commands. The demo dashboard runs as a standalone Python script that needs only Streamlit, Plotly, pandas, NumPy and Faker.
+The full system is described by a Docker Compose file covering PostgreSQL, Zookeeper, Kafka, a Kafka UI, Spark master and worker containers, and the application containers. A Makefile and CLI launchers wrap the common commands. The dashboard shown here runs as a standalone Python script that needs only Streamlit, Plotly, pandas, NumPy and Faker.

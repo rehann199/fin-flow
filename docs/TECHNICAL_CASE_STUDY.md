@@ -20,21 +20,21 @@ Spark Structured Streaming reads transactions from Kafka. Each micro-batch is co
 
 ## Dashboard variants
 
-- **demo_dashboard_working.py:** self-contained, Faker-generated data. This is the one shown in the screenshots.
+- **Standalone dashboard:** self-contained, Faker-generated data. This is the one shown in the screenshots.
 - **dashboard.py, enhanced_dashboard.py, professional_dashboard.py:** variants of the dashboard over the database.
-- **demo_dashboard_seeded.py:** another standalone demo variant.
+- **Seeded standalone dashboard:** another standalone variant.
 
 All use Streamlit and Plotly.
 
 ## Data generation
 
-The demo generates fictional transactions with Faker and NumPy: merchants, categories, locations, payment methods, amounts with occasional outliers, and timestamps. Risk scores and flags are random in the demo.
+The standalone dashboard generates fictional transactions with Faker and NumPy: merchants, categories, locations, payment methods, amounts with occasional outliers, and timestamps. Risk scores and flags are random in this build.
 
 ## Trade-offs and limitations
 
-- The full pipeline needs Docker (Kafka, Zookeeper, Spark, PostgreSQL) and was not run for this portfolio; only the demo dashboard was executed.
-- The demo does not exercise the anomaly detector or the ML models.
-- The original demo uses deprecated `st.experimental_rerun` and pandas 'H' frequency strings; a portfolio wrapper shims them for current library versions.
+- The full pipeline needs Docker (Kafka, Zookeeper, Spark, PostgreSQL) and was not run for this portfolio; only the standalone dashboard was executed.
+- This build does not exercise the anomaly detector or the ML models.
+- The original script uses deprecated `st.experimental_rerun` and pandas 'H' frequency strings; a portfolio wrapper shims them for current library versions.
 - Configuration lives in `.env` files that are excluded from this repository.
 
 Continue with [engineering challenges](ENGINEERING_CHALLENGES.md).

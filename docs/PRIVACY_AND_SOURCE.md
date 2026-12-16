@@ -2,13 +2,13 @@
 
 ## Source code status
 
-The production source code is private and not included in this portfolio. This repository contains analysis, documentation, and a demonstration of the dashboard.
+The production source code is private and not included in this portfolio. This repository contains analysis, documentation, and screenshots of the dashboard.
 
-The demo dashboard (`src/demo_dashboard_working.py`) is provided as a self-contained example. It generates synthetic transaction data on-the-fly using the Faker library and Streamlit, so no external services are required. The full pipeline (Kafka, Spark, PostgreSQL) is in the codebase but was not executed for this portfolio.
+The standalone dashboard shown here is a self-contained script. It generates synthetic transaction data on-the-fly using the Faker library and Streamlit, so no external services are required. The full pipeline (Kafka, Spark, PostgreSQL) is in the codebase but was not executed for this portfolio.
 
 ## Data in this repository
 
-All screenshots and visualizations use fictional, demo-generated data. No real transactions, user identities, amounts, or locations are shown. The data generator uses seeded random values to produce realistic-looking transaction records with:
+All screenshots and visualizations use fictional, generated data. No real transactions, user identities, amounts, or locations are shown. The data generator uses seeded random values to produce realistic-looking transaction records with:
 
 - Merchant names drawn from a list (fictional transactions, no real payments)
 - Locations assigned at random, so city and country combinations are not meaningful

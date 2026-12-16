@@ -1,6 +1,6 @@
 # Engineering Challenges
 
-Descriptions of the design problems in the codebase and the approach taken. The streaming pipeline was not run for this portfolio; only the demo dashboard was.
+Descriptions of the design problems in the codebase and the approach taken. The streaming pipeline was not run for this portfolio; only the standalone dashboard was.
 
 ## Scoring each transaction without a single heavy step
 
@@ -20,9 +20,9 @@ Descriptions of the design problems in the codebase and the approach taken. The 
 
 ## Handling deprecated Streamlit and pandas APIs
 
-**Challenge:** The demo dashboard uses `st.experimental_rerun` (removed from current Streamlit) and pandas 'H' frequency strings (removed in pandas 3).
+**Challenge:** The standalone dashboard uses `st.experimental_rerun` (removed from current Streamlit) and pandas 'H' frequency strings (removed in pandas 3).
 
-**Approach:** A small wrapper, written for this portfolio, shims `st.experimental_rerun` to `st.rerun`, patches the frequency strings and fixes the random seed, then runs the original demo script unchanged.
+**Approach:** A small wrapper, written for this portfolio, shims `st.experimental_rerun` to `st.rerun`, patches the frequency strings and fixes the random seed, then runs the original script unchanged.
 
 **Trade-off:** The wrapper is specific to these breaking changes; later deprecations would need new patches.
 
@@ -30,7 +30,7 @@ Descriptions of the design problems in the codebase and the approach taken. The 
 
 **Challenge:** Streamlit reruns the whole script on every interaction, so expensive work must not sit in the main flow.
 
-**Approach:** In the demo, data generation is cached for a short time and the sidebar controls (dataset size, refresh, auto-refresh) drive it. In the full design, scoring happens in the streaming job and the dashboard only reads results.
+**Approach:** In this build, data generation is cached for a short time and the sidebar controls (dataset size, refresh, auto-refresh) drive it. In the full design, scoring happens in the streaming job and the dashboard only reads results.
 
 ## Synthetic data without real payment details
 
@@ -38,11 +38,11 @@ Descriptions of the design problems in the codebase and the approach taken. The 
 
 **Approach:** The Faker library and NumPy generate fictional merchants, locations, amounts and timestamps, with a share of flagged outliers. No real transactions are used.
 
-**Trade-off:** Synthetic data cannot represent all adversarial behaviour. In the demo, risk scores and flags are randomly generated and do not come from the detector.
+**Trade-off:** Synthetic data cannot represent all adversarial behaviour. In this build, risk scores and flags are randomly generated and do not come from the detector.
 
 ## Multiple dashboard variants
 
-**Challenge:** The repository contains five dashboard variants (a standard dashboard, an enhanced one, a professional one and two standalone demos) with overlapping logic.
+**Challenge:** The repository contains five dashboard variants (a standard dashboard, an enhanced one, a professional one and two standalone variants) with overlapping logic.
 
 **Trade-off:** Maintaining several variants duplicates code; consolidating them would be the next cleanup.
 
