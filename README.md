@@ -4,6 +4,8 @@
 
 **A real-time finance analytics dashboard for transaction monitoring and fraud detection, built around a Kafka, Spark and PostgreSQL streaming pipeline.**
 
+### [Web demo: try it in the browser](https://fw-global-orpin.vercel.app/demos/fin-flow/index.html)
+
 **Web dashboard**<br/>
 Python · Streamlit · Plotly · Kafka · PySpark · PostgreSQL · scikit-learn
 
@@ -94,7 +96,7 @@ flowchart LR
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Status & Scope
+## Scope
 
 - **Demo mode.** The screenshots come from a standalone dashboard on generated fictional data. No real transactions or people are shown.
 - **Real code, not run here.** The Kafka producer and consumer, Spark processor, anomaly detector and PostgreSQL layer are in the codebase. The full stack needs Docker and was not run for this portfolio.
